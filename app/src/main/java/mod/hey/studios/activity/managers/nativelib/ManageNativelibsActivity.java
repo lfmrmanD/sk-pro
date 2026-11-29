@@ -88,19 +88,16 @@ public class ManageNativelibsActivity extends BaseAppCompatActivity implements V
 
 
     private void checkDir() {
-        if (FileUtil.isExistFile(fpu.getPathNativelibs(numProj))) {
-            nativeLibrariesPath = fpu.getPathNativelibs(numProj);
-            handleAdapter(nativeLibrariesPath);
-            handleFab();
-            return;
+        if (!FileUtil.isExistFile(fpu.getPathNativelibs(numProj))) {
+            FileUtil.makeDir(fpu.getPathNativelibs(numProj));
+            FileUtil.makeDir(fpu.getPathNativelibs(numProj) + "/armeabi");
+            FileUtil.makeDir(fpu.getPathNativelibs(numProj) + "/armeabi-v7a");
+            FileUtil.makeDir(fpu.getPathNativelibs(numProj) + "/arm64-v8a");
+            FileUtil.makeDir(fpu.getPathNativelibs(numProj) + "/x86");
         }
-        FileUtil.makeDir(fpu.getPathNativelibs(numProj));
-        FileUtil.makeDir(fpu.getPathNativelibs(numProj) + "/armeabi");
-        FileUtil.makeDir(fpu.getPathNativelibs(numProj) + "/armeabi-v7a");
-        FileUtil.makeDir(fpu.getPathNativelibs(numProj) + "/arm64-v8a");
-        FileUtil.makeDir(fpu.getPathNativelibs(numProj) + "/x86");
-
-        checkDir();
+        nativeLibrariesPath = fpu.getPathNativelibs(numProj);
+        handleAdapter(nativeLibrariesPath);
+        handleFab();
     }
 
     private void handleAdapter(String str) {
@@ -338,10 +335,9 @@ public class ManageNativelibsActivity extends BaseAppCompatActivity implements V
                 menu.setOnMenuItemClickListener(item -> {
                     String title = item.getTitle().toString();
                     if (title.equals(getString(R.string.common_word_delete))) {
-                        FileUtil.deleteFile(frc.listFileNativeLibs.get(position));
-                        handleAdapter(nativeLibrariesPath);
+                        deletePathAsync(path, false);
                     } else if (title.equals(getString(R.string.assets_manager_rename))) {
-                        showRenameDialog(frc.listFileNativeLibs.get(position));
+                        showRenameDialog(path);
                     } else {
                         return false;
                     }
@@ -352,14 +348,11 @@ public class ManageNativelibsActivity extends BaseAppCompatActivity implements V
             });
 
             binding.getRoot().setOnLongClickListener(view -> {
-                if (FileUtil.isDirectory(frc.listFileNativeLibs.get(position))) {
+                if (FileUtil.isDirectory(path)) {
                     PopupMenu menu = new PopupMenu(ManageNativelibsActivity.this, view);
                     menu.getMenu().add(R.string.common_word_delete);
                     menu.setOnMenuItemClickListener(item -> {
-                        FileUtil.deleteFile(frc.listFileNativeLibs.get(position));
-                        handleAdapter(nativeLibrariesPath);
-                        SketchwareUtil.toast(Helper.getResString(R.string.str_deleted));
-
+                        deletePathAsync(path, true);
                         return true;
                     });
                     menu.show();
@@ -368,8 +361,8 @@ public class ManageNativelibsActivity extends BaseAppCompatActivity implements V
             });
 
             binding.getRoot().setOnClickListener(v -> {
-                if (FileUtil.isDirectory(frc.listFileNativeLibs.get(position))) {
-                    nativeLibrariesPath = frc.listFileNativeLibs.get(position);
+                if (FileUtil.isDirectory(path)) {
+                    nativeLibrariesPath = path;
                     handleAdapter(nativeLibrariesPath);
                     handleFab();
                 }
@@ -379,6 +372,22 @@ public class ManageNativelibsActivity extends BaseAppCompatActivity implements V
         @Override
         public int getItemCount() {
             return data.size();
+        }
+
+        private void deletePathAsync(String path, boolean showDeletedToast) {
+            ExecutorService executor = Executors.newSingleThreadExecutor();
+            executor.execute(() -> {
+                FileUtil.deleteFile(path);
+                runOnUiThread(() -> {
+                    if (!isFinishing() && !isDestroyed()) {
+                        handleAdapter(nativeLibrariesPath);
+                        if (showDeletedToast) {
+                            SketchwareUtil.toast(Helper.getResString(R.string.str_deleted));
+                        }
+                    }
+                });
+            });
+            executor.shutdown();
         }
 
         class ViewHolder extends RecyclerView.ViewHolder {

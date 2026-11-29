@@ -73,6 +73,7 @@ public class ProjectsFragment extends DA {
     private DB preference;
     private SearchView projectsSearchView;
     private MenuProvider menuProvider;
+    private int refreshGeneration;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -224,16 +225,18 @@ public class ProjectsFragment extends DA {
             return;
         }
 
+        final int generation = ++refreshGeneration;
+        List<HashMap<String, Object>> oldProjectsSnapshot = new ArrayList<>(projectsList);
         executorService.execute(() -> {
             List<HashMap<String, Object>> loadedProjects = lC.a();
             loadedProjects.sort(new ProjectComparator(preference.d("sortBy"),preference.a("pinnedProject", "-1")));
 
-            DiffUtil.DiffResult diffResult = DiffUtil.calculateDiff(new ProjectDiffCallback(projectsList, loadedProjects));
+            DiffUtil.DiffResult diffResult = DiffUtil.calculateDiff(new ProjectDiffCallback(oldProjectsSnapshot, loadedProjects));
 
             Activity activity = getActivity();
             if (activity != null && !activity.isFinishing()) {
                 activity.runOnUiThread(() -> {
-                    if (binding != null) {
+                    if (binding != null && generation == refreshGeneration) {
                         if (binding.swipeRefresh.isRefreshing()) binding.swipeRefresh.setRefreshing(false);
                         if (binding.loadingContainer.getVisibility() == View.VISIBLE) {
                             binding.loadingContainer.setVisibility(View.GONE);
@@ -272,13 +275,18 @@ public class ProjectsFragment extends DA {
         executorService.execute(() -> {
             HashMap<String, Object> updatedProject = lC.b(sc_id);
             if (updatedProject != null) {
-                int index = IntStream.range(0, projectsList.size()).filter(i -> projectsList.get(i).get("sc_id").equals(sc_id)).findFirst().orElse(-1);
-                if (index != -1) {
-                    projectsList.set(index, updatedProject);
-                    Activity activity = getActivity();
-                    if (activity != null && !activity.isFinishing()) {
-                        activity.runOnUiThread(() -> projectsAdapter.notifyDataSetChanged());
-                    }
+                Activity activity = getActivity();
+                if (activity != null && !activity.isFinishing()) {
+                    activity.runOnUiThread(() -> {
+                        int index = IntStream.range(0, projectsList.size())
+                                .filter(i -> sc_id.equals(projectsList.get(i).get("sc_id")))
+                                .findFirst()
+                                .orElse(-1);
+                        if (index != -1) {
+                            projectsList.set(index, updatedProject);
+                            projectsAdapter.notifyDataSetChanged();
+                        }
+                    });
                 }
             }
         });

@@ -40,6 +40,8 @@ import org.xmlpull.v1.XmlPullParserFactory;
 
 import java.io.IOException;
 import java.io.StringReader;
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -289,7 +291,7 @@ public class PropertyInputItem extends RelativeLayout implements View.OnClickLis
 
                         if (inputValue >= minLimit) {
                             if (inputValue >= minValue && inputValue <= maxValue) {
-                                binding.slider.setValue(inputValue);
+                                binding.slider.setValue(snapToStep(inputValue, minValue, maxValue, stepSize));
                             }
                             binding.tiInput.setError(null);
                         } else {
@@ -302,14 +304,14 @@ public class PropertyInputItem extends RelativeLayout implements View.OnClickLis
                     } else if (key.equals("property_progress") && bean != null) {
                         float maxLimit = bean.max;
                         if (inputValue >= 0 && inputValue <= maxLimit) {
-                            binding.slider.setValue(inputValue);
+                            binding.slider.setValue(snapToStep(inputValue, minValue, maxValue, stepSize));
                             binding.tiInput.setError(null);
                         } else {
                             binding.tiInput.setError(Helper.getResString(R.string.property_value_between_0_and, maxLimit));
                         }
                     } else {
                         if (inputValue >= minValue && inputValue <= maxValue) {
-                            binding.slider.setValue(inputValue);
+                            binding.slider.setValue(snapToStep(inputValue, minValue, maxValue, stepSize));
                             binding.tiInput.setError(null);
                         } else {
                             binding.tiInput.setError(Helper.getResString(R.string.property_value_between, minValue, maxValue));
@@ -364,8 +366,7 @@ public class PropertyInputItem extends RelativeLayout implements View.OnClickLis
 
             sliderAnimator.addUpdateListener(animation -> {
                 float animatedValue = (float) animation.getAnimatedValue();
-                float validAnimatedValue = Math.round(animatedValue / stepSize) * stepSize;
-                validAnimatedValue = Math.max(minValue, Math.min(maxValue, validAnimatedValue));
+                float validAnimatedValue = snapToStep(animatedValue, minValue, maxValue, stepSize);
                 binding.slider.setValue(validAnimatedValue);
                 updateValueDisplay(binding.tvCurrentValue, validAnimatedValue, isInteger);
             });
@@ -397,8 +398,7 @@ public class PropertyInputItem extends RelativeLayout implements View.OnClickLis
 
                 resetAnimator.addUpdateListener(animation -> {
                     float animatedValue = (float) animation.getAnimatedValue();
-                    float validAnimatedValue = Math.round(animatedValue / stepSize) * stepSize;
-                    validAnimatedValue = Math.max(minValue, Math.min(maxValue, validAnimatedValue));
+                    float validAnimatedValue = snapToStep(animatedValue, minValue, maxValue, stepSize);
                     binding.slider.setValue(validAnimatedValue);
                     updateValueDisplay(binding.tvCurrentValue, validAnimatedValue, isInteger);
                     binding.edInput.setText(isInteger ? String.valueOf((int) validAnimatedValue) :
@@ -594,7 +594,22 @@ public class PropertyInputItem extends RelativeLayout implements View.OnClickLis
         }
     }
 
+    private float snapToStep(float value, float minValue, float maxValue, float stepSize) {
+        float clamped = Math.max(minValue, Math.min(maxValue, value));
+        if (stepSize <= 0f) {
+            return clamped;
+        }
+        BigDecimal min = BigDecimal.valueOf(minValue);
+        BigDecimal step = BigDecimal.valueOf(stepSize);
+        BigDecimal steps = BigDecimal.valueOf(clamped)
+                .subtract(min)
+                .divide(step, 0, RoundingMode.HALF_UP);
+        float snapped = min.add(steps.multiply(step)).floatValue();
+        return Math.max(minValue, Math.min(maxValue, snapped));
+    }
+
     private void loadStringsListMap() {
+        stringsListMap.clear();
         String filePath = FileUtil.getExternalStorageDir().concat("/.sketchware/data/").concat(sc_id.concat("/files/resource/values/strings.xml"));
         StringsEditorManager stringsEditorManager = new StringsEditorManager();
         stringsEditorManager.convertXmlStringsToListMap(FileUtil.readFileIfExist(filePath), stringsListMap);
