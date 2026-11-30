@@ -553,8 +553,10 @@ public class ViewEditor extends RelativeLayout implements View.OnClickListener, 
 
         fileName = new TextView(context);
         fileName.setTextColor(Color.WHITE);
-        fileName.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT));
+        fileName.setSingleLine(true);
+        fileName.setEllipsize(TextView.Ellipsize.END);
+        fileName.setLayoutParams(new LinearLayout.LayoutParams(0,
+                ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         fileName.setPadding((int) (dip * 8f), 0, 0, 0);
         fileName.setGravity(Gravity.CENTER_VERTICAL);
         bgStatus.addView(fileName);
@@ -563,7 +565,8 @@ public class ViewEditor extends RelativeLayout implements View.OnClickListener, 
         statusIcons.setOrientation(LinearLayout.HORIZONTAL);
         statusIcons.setGravity(Gravity.END | Gravity.CENTER_VERTICAL);
         statusIcons.setPadding(0, 0, (int) (dip * 8f), 0);
-        statusIcons.setLayoutParams(new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f));
+        statusIcons.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
+                ViewGroup.LayoutParams.MATCH_PARENT));
 
         int statusIconSize = (int) (dip * 12f);
         int statusIconGap = (int) (dip * 4f);
