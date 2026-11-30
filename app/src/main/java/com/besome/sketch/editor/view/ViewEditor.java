@@ -577,7 +577,7 @@ public class ViewEditor extends RelativeLayout implements View.OnClickListener, 
 
         statusTime = new TextView(context);
         statusTime.setTextColor(Color.WHITE);
-        statusTime.setTextSize(12f);
+        statusTime.setTextSize(14f);
         LinearLayout.LayoutParams timeParams = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT);
         timeParams.setMargins(statusIconGap, 0, 0, 0);
