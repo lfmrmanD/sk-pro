@@ -119,16 +119,10 @@ public class Jx {
      */
     public String initializeLogicMethod() {
         StringBuilder sb = new StringBuilder();
-        // Legacy duplicate first: before the #2120 fix the legacy body ran in
-        // initialize(Bundle), i.e. BEFORE the canonical event in initializeLogic().
-        // Preserve that relative order so field writes in one body are visible to the other.
         String legacyDuplicate = initializeLogic();
         if (!TextUtils.isEmpty(legacyDuplicate)) {
-            // Guard: the legacy duplicate key predates the #2120 fix and only exists in old
-            // projects. Its body passes user-entered "add source directly" text through
-            // unchecked; a top-level return in it would make the following canonical body
-            // unreachable and the generated method uncompilable - skip the legacy body
-            // in that case rather than emitting broken code.
+            // Skip the legacy body if it contains a top-level return: it would make the
+            // canonical body below unreachable and the generated method would not compile.
             boolean legacyReturns = false;
             for (String line : legacyDuplicate.split("\n")) {
                 if (line.trim().equals("return;")) {
@@ -137,13 +131,11 @@ public class Jx {
                 }
             }
             if (!legacyReturns) {
-                // Block scope: keeps variable declarations (e.g. _intent) from the legacy body
-                // from clashing with declarations emitted from the canonical event below.
-                sb.append("{").append(EOL).append(legacyDuplicate).append(EOL).append("}").append(EOL);
+                sb.append(legacyDuplicate).append(EOL);
             }
         }
         if (!onCreateEventCode.isEmpty()) {
-            sb.append("{").append(EOL).append(onCreateEventCode).append(EOL).append("}").append(EOL);
+            sb.append(onCreateEventCode);
         }
         return sb.toString();
     }
