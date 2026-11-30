@@ -565,15 +565,15 @@ public class ViewEditor extends RelativeLayout implements View.OnClickListener, 
         statusIcons.setPadding(0, 0, (int) (dip * 8f), 0);
         statusIcons.setLayoutParams(new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f));
 
-        int statusIconSize = (int) (dip * 10f);
+        int statusIconSize = (int) (dip * 12f);
         int statusIconGap = (int) (dip * 4f);
-        addStatusIcon(R.drawable.ic_mtrl_signal, statusIconSize, statusIconGap);
         addStatusIcon(R.drawable.ic_mtrl_wifi, statusIconSize, statusIconGap);
-        addStatusIcon(R.drawable.ic_mtrl_battery, statusIconSize, statusIconGap);
+        addStatusIcon(R.drawable.ic_mtrl_signal, (int) (dip * 15f), statusIconGap);
+        addStatusIcon(R.drawable.ic_mtrl_battery, (int) (dip * 15f), statusIconGap);
 
         statusTime = new TextView(context);
         statusTime.setTextColor(Color.WHITE);
-        statusTime.setTextSize(10f);
+        statusTime.setTextSize(12f);
         LinearLayout.LayoutParams timeParams = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT);
         timeParams.setMargins(statusIconGap, 0, 0, 0);
