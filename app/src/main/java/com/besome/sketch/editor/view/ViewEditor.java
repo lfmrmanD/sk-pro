@@ -8,6 +8,7 @@ import android.graphics.Typeface;
 import android.os.Build;
 import android.os.Handler;
 import android.os.Vibrator;
+import android.text.TextUtils;
 import android.text.format.DateFormat;
 import android.util.AttributeSet;
 import android.util.Log;
@@ -554,7 +555,7 @@ public class ViewEditor extends RelativeLayout implements View.OnClickListener, 
         fileName = new TextView(context);
         fileName.setTextColor(Color.WHITE);
         fileName.setSingleLine(true);
-        fileName.setEllipsize(TextView.Ellipsize.END);
+        fileName.setEllipsize(TextUtils.TruncateAt.END);
         fileName.setLayoutParams(new LinearLayout.LayoutParams(0,
                 ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         fileName.setPadding((int) (dip * 8f), 0, 0, 0);
