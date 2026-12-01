@@ -131,9 +131,27 @@ public class AppSettings extends BaseAppCompatActivity {
         new MaterialAlertDialogBuilder(this)
                 .setTitle(Helper.getResString(R.string.design_clean_temp_files))
                 .setMessage(R.string.app_settings_clean_temp_files_message)
-                .setPositiveButton(R.string.common_word_delete, (dialog, which) -> new Thread(this::deleteAllProjectTempFiles).start())
+                .setPositiveButton(R.string.common_word_delete, (dialog, which) -> startCleanTempFiles())
                 .setNegativeButton(R.string.common_word_cancel, null)
                 .show();
+    }
+
+    private void startCleanTempFiles() {
+        View progressRoot = getLayoutInflater().inflate(R.layout.build_progress_msg_box, null, false);
+        ((TextView) progressRoot.findViewById(R.id.tv_progress)).setText(R.string.app_settings_cleaning_temp_files);
+        AlertDialog progressDialog = new MaterialAlertDialogBuilder(this)
+                .setView(progressRoot)
+                .setCancelable(false)
+                .create();
+        progressDialog.show();
+
+        new Thread(() -> {
+            deleteAllProjectTempFiles();
+            runOnUiThread(() -> {
+                progressDialog.dismiss();
+                SketchwareUtil.toast(Helper.getResString(R.string.design_done_cleaning_temp_files));
+            });
+        }).start();
     }
 
     private void deleteAllProjectTempFiles() {
@@ -147,7 +165,6 @@ public class AppSettings extends BaseAppCompatActivity {
                 }
             }
         }
-        runOnUiThread(() -> SketchwareUtil.toast(Helper.getResString(R.string.design_done_cleaning_temp_files)));
     }
 
     private LibraryItemView createPreference(int icon, String title, String desc, View.OnClickListener listener) {
