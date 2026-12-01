@@ -119,10 +119,16 @@ public class Jx {
      */
     public String initializeLogicMethod() {
         StringBuilder sb = new StringBuilder();
+        // Legacy duplicate first: before the #2120 fix the legacy body ran in
+        // initialize(Bundle), i.e. BEFORE the canonical event in initializeLogic().
+        // Preserve that relative order so field writes in one body are visible to the other.
         String legacyDuplicate = initializeLogic();
         if (!TextUtils.isEmpty(legacyDuplicate)) {
-            // Skip the legacy body if it contains a top-level return: it would make the
-            // canonical body below unreachable and the generated method would not compile.
+            // Guard: the legacy duplicate key predates the #2120 fix and only exists in old
+            // projects. Its body passes user-entered "add source directly" text through
+            // unchecked; a top-level return in it would make the following canonical body
+            // unreachable and the generated method uncompilable - skip the legacy body
+            // in that case rather than emitting broken code.
             boolean legacyReturns = false;
             for (String line : legacyDuplicate.split("\n")) {
                 if (line.trim().equals("return;")) {

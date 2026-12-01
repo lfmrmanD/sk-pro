@@ -2,6 +2,8 @@ package mod.hilal.saif.activities.tools;
 
 import static com.besome.sketch.editor.view.ViewEditor.shakeView;
 
+import a.a.a.wq;
+
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
@@ -110,6 +112,7 @@ public class AppSettings extends BaseAppCompatActivity {
         generalCategory.addLibraryItem(createPreference(R.drawable.ic_mtrl_settings_applications, getString(R.string.app_settings), getString(R.string.app_settings_desc), new ActivityLauncher(ConfigActivity.class)), true);
         generalCategory.addLibraryItem(createPreference(R.drawable.ic_mtrl_palette, Helper.getResString(R.string.settings_appearance), Helper.getResString(R.string.settings_appearance_description), openSettingsActivity(SettingsActivity.SETTINGS_APPEARANCE_FRAGMENT)), true);
         generalCategory.addLibraryItem(createPreference(R.drawable.ic_mtrl_folder, getString(R.string.app_settings_open_working_directory), getString(R.string.app_settings_open_working_directory_desc), v -> openWorkingDirectory()), true);
+        generalCategory.addLibraryItem(createPreference(R.drawable.ic_mtrl_delete, Helper.getResString(R.string.design_clean_temp_files), getString(R.string.app_settings_clean_temp_files_desc), v -> confirmCleanTempFiles()), true);
         generalCategory.addLibraryItem(createPreference(R.drawable.ic_mtrl_apk_document, getString(R.string.app_settings_sign_apk_with_testkey), getString(R.string.app_settings_sign_apk_with_testkey_desc), v -> signApkFileDialog()), true);
         generalCategory.addLibraryItem(createPreference(R.drawable.ic_mtrl_settings, Helper.getResString(R.string.main_drawer_title_system_settings), getString(R.string.app_settings_system_settings_desc), new ActivityLauncher(SystemSettingActivity.class)), false);
 
@@ -122,6 +125,29 @@ public class AppSettings extends BaseAppCompatActivity {
             intent.putExtra(SettingsActivity.FRAGMENT_TAG_EXTRA, fragmentTag);
             v.getContext().startActivity(intent);
         };
+    }
+
+    private void confirmCleanTempFiles() {
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(Helper.getResString(R.string.design_clean_temp_files))
+                .setMessage(R.string.app_settings_clean_temp_files_message)
+                .setPositiveButton(R.string.common_word_delete, (dialog, which) -> new Thread(this::deleteAllProjectTempFiles).start())
+                .setNegativeButton(R.string.common_word_cancel, null)
+                .show();
+    }
+
+    private void deleteAllProjectTempFiles() {
+        File myscRoot = new File(wq.getAbsolutePathOf(wq.b));
+        File listDir = new File(wq.getAbsolutePathOf(wq.c));
+        File[] children = myscRoot.listFiles();
+        if (children != null) {
+            for (File child : children) {
+                if (!listDir.equals(child)) {
+                    FileUtil.deleteFile(child.getAbsolutePath());
+                }
+            }
+        }
+        runOnUiThread(() -> SketchwareUtil.toast(Helper.getResString(R.string.design_done_cleaning_temp_files)));
     }
 
     private LibraryItemView createPreference(int icon, String title, String desc, View.OnClickListener listener) {
