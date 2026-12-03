@@ -12,6 +12,7 @@ import a.a.a.lC;
 import a.a.a.oB;
 import a.a.a.wq;
 import a.a.a.yB;
+import com.besome.sketch.help.StoragePrefs;
 import mod.hey.studios.util.Helper;
 import mod.jbk.build.BuiltInLibraries;
 import pro.sketchware.R;
@@ -23,7 +24,7 @@ public class DataResetter {
         new DB(context, "P3").a();
         new DB(context, "P1").a();
         new DB(context, "P12").a();
-        new DB(context, "P19").a();
+        new DB(context, StoragePrefs.NAME).a();
         new DB(context, "P99").a();
         new DB(context, "P25").a();
         new DB(context, "P26").a();

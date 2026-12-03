@@ -72,7 +72,8 @@
                                 android:id="@+id/other_size"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:textAppearance="?attr/textAppearanceBodyLarge" />
+                                android:textAppearance="?attr/textAppearanceBodyLarge"
+                                android:textColor="?attr/colorPrimary" />
                         </LinearLayout>
 
                         <LinearLayout
@@ -94,7 +95,8 @@
                                 android:id="@+id/sketchware_size"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:textAppearance="?attr/textAppearanceBodyLarge" />
+                                android:textAppearance="?attr/textAppearanceBodyLarge"
+                                android:textColor="?attr/colorPrimary" />
                         </LinearLayout>
 
                         <LinearLayout
@@ -116,7 +118,8 @@
                                 android:id="@+id/free_size"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:textAppearance="?attr/textAppearanceBodyLarge" />
+                                android:textAppearance="?attr/textAppearanceBodyLarge"
+                                android:textColor="?attr/colorTertiary" />
                         </LinearLayout>
                     </LinearLayout>
                 </com.google.android.material.listitem.ListItemCardView>

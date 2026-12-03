@@ -3,6 +3,7 @@ package com.besome.sketch.help;
 import android.os.Bundle;
 import android.os.Environment;
 import android.os.StatFs;
+import android.view.View;
 
 import a.a.a.DB;
 import a.a.a.wq;
@@ -40,9 +41,14 @@ public class StorageActivity extends BaseAppCompatActivity {
         }
         binding.toolbar.setNavigationOnClickListener(v -> onBackPressed());
 
-        prefs = new DB(this, "P19");
-        binding.autoDeleteSwitch.setChecked(prefs.c("P19I0"));
-        binding.autoDeleteSwitch.setOnCheckedChangeListener((buttonView, isChecked) -> prefs.a("P19I0", isChecked));
+        prefs = new DB(this, StoragePrefs.NAME);
+        boolean autoDeleteEnabled = prefs.c(StoragePrefs.AUTO_DELETE_ENABLED);
+        binding.autoDeleteSwitch.setChecked(autoDeleteEnabled);
+        binding.autoDeleteAfterRow.setVisibility(autoDeleteEnabled ? View.VISIBLE : View.GONE);
+        binding.autoDeleteSwitch.setOnCheckedChangeListener((buttonView, isChecked) -> {
+            prefs.b.putBoolean(StoragePrefs.AUTO_DELETE_ENABLED, isChecked).apply();
+            binding.autoDeleteAfterRow.setVisibility(isChecked ? View.VISIBLE : View.GONE);
+        });
         updateAutoDeleteValue();
         binding.autoDeleteAfterRow.setOnClickListener(v -> showAutoDeleteAfterDialog());
         binding.btnClean.setOnClickListener(v -> confirmClean());
@@ -56,20 +62,20 @@ public class StorageActivity extends BaseAppCompatActivity {
     }
 
     private int autoDeleteDays() {
-        int days = prefs.d("P19I2");
-        return days == 0 ? 3 : days;
+        int days = prefs.d(StoragePrefs.AUTO_DELETE_AFTER_DAYS);
+        return days == 0 ? StoragePrefs.DEFAULT_DAYS : days;
     }
 
     private void updateAutoDeleteValue() {
         int days = autoDeleteDays();
         binding.autoDeleteValue.setText(days == 7 ? R.string.storage_auto_delete_7_days
-                : days == -1 ? R.string.storage_auto_delete_build_success
+                : days == StoragePrefs.BUILD_SUCCESS ? R.string.storage_auto_delete_build_success
                 : R.string.storage_auto_delete_3_days);
     }
 
     private void showAutoDeleteAfterDialog() {
         int days = autoDeleteDays();
-        int checked = days == 7 ? 1 : days == -1 ? 2 : 0;
+        int checked = days == 7 ? 1 : days == StoragePrefs.BUILD_SUCCESS ? 2 : 0;
         CharSequence[] options = new CharSequence[]{
                 getString(R.string.storage_auto_delete_3_days),
                 getString(R.string.storage_auto_delete_7_days),
@@ -78,7 +84,8 @@ public class StorageActivity extends BaseAppCompatActivity {
         new MaterialAlertDialogBuilder(this)
                 .setTitle(R.string.storage_auto_delete_after)
                 .setSingleChoiceItems(options, checked, (dialog, which) -> {
-                    prefs.a("P19I2", which == 2 ? -1 : which == 1 ? 7 : 3);
+                    int value = which == 2 ? StoragePrefs.BUILD_SUCCESS : which == 1 ? 7 : StoragePrefs.DEFAULT_DAYS;
+                    prefs.b.putInt(StoragePrefs.AUTO_DELETE_AFTER_DAYS, value).apply();
                     updateAutoDeleteValue();
                     dialog.dismiss();
                 })

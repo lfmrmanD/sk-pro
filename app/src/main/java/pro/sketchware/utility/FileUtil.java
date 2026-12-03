@@ -1,6 +1,8 @@
 package pro.sketchware.utility;
 
+import a.a.a.DB;
 import a.a.a.wq;
+import com.besome.sketch.help.StoragePrefs;
 
 import android.content.ActivityNotFoundException;
 import android.content.ContentResolver;
@@ -53,6 +55,7 @@ import java.util.Date;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Locale;
+import java.util.concurrent.TimeUnit;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
 
@@ -426,6 +429,25 @@ public class FileUtil {
             }
             deleteFile(child.getAbsolutePath());
         }
+    }
+
+    public static void autoDeleteSweep(Context context) {
+        DB storagePrefs = new DB(context, StoragePrefs.NAME);
+        if (!storagePrefs.c(StoragePrefs.AUTO_DELETE_ENABLED)) {
+            return;
+        }
+        int days = storagePrefs.d(StoragePrefs.AUTO_DELETE_AFTER_DAYS);
+        if (days <= 0) {
+            return;
+        }
+        long now = System.currentTimeMillis();
+        if (now - storagePrefs.e(StoragePrefs.LAST_SWEEP_TIME) < TimeUnit.DAYS.toMillis(1)) {
+            return;
+        }
+        long cutoff = now - TimeUnit.DAYS.toMillis(days);
+        deleteOldMyScFolders(cutoff);
+        deleteOldCacheFiles(context.getCacheDir(), cutoff);
+        storagePrefs.b.putLong(StoragePrefs.LAST_SWEEP_TIME, now).apply();
     }
 
     public static boolean isExistFile(String path) {
