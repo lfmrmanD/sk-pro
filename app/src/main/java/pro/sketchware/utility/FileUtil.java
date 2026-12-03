@@ -363,6 +363,22 @@ public class FileUtil {
         }
     }
 
+    public static long getMyScTempSize() {
+        File myscRoot = new File(wq.getAbsolutePathOf(wq.b));
+        File listDir = new File(wq.getAbsolutePathOf(wq.c));
+        File[] children = myscRoot.listFiles();
+        if (children == null) {
+            return 0;
+        }
+        long size = 0;
+        for (File child : children) {
+            if (!listDir.equals(child)) {
+                size += getFileSize(child);
+            }
+        }
+        return size;
+    }
+
     public static void cleanAllMyScFiles(String keepProjectId) {
         File myscRoot = new File(wq.getAbsolutePathOf(wq.b));
         File listDir = new File(wq.getAbsolutePathOf(wq.c));
@@ -375,6 +391,37 @@ public class FileUtil {
                 continue;
             }
             if (keepProjectId != null && child.getName().equals(keepProjectId)) {
+                continue;
+            }
+            deleteFile(child.getAbsolutePath());
+        }
+    }
+
+    public static void deleteOldMyScFolders(long cutoffMillis) {
+        File myscRoot = new File(wq.getAbsolutePathOf(wq.b));
+        File listDir = new File(wq.getAbsolutePathOf(wq.c));
+        File[] children = myscRoot.listFiles();
+        if (children == null) {
+            return;
+        }
+        for (File child : children) {
+            if (listDir.equals(child) || child.lastModified() >= cutoffMillis) {
+                continue;
+            }
+            deleteFile(child.getAbsolutePath());
+        }
+    }
+
+    public static void deleteOldCacheFiles(File cacheDir, long cutoffMillis) {
+        if (cacheDir == null) {
+            return;
+        }
+        File[] children = cacheDir.listFiles();
+        if (children == null) {
+            return;
+        }
+        for (File child : children) {
+            if (child.lastModified() >= cutoffMillis) {
                 continue;
             }
             deleteFile(child.getAbsolutePath());

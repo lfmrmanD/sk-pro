@@ -12,6 +12,10 @@ import androidx.annotation.NonNull;
 
 import com.besome.sketch.tools.CollectErrorActivity;
 
+import a.a.a.DB;
+
+import java.util.concurrent.TimeUnit;
+
 import pro.sketchware.utility.AnalyticsHelper;
 import pro.sketchware.utility.FileUtil;
 import pro.sketchware.utility.LanguageManager;
@@ -81,9 +85,25 @@ public class SketchApplication extends Application {
                 System.exit(1);
             }
         });
+        runAutoDeleteSweep();
         super.onCreate();
         ThemeManager.applyTheme(this, ThemeManager.getCurrentTheme(this));
         LanguageManager.applyLanguage(this);
         AnalyticsHelper.logDeviceAbi(this);
+    }
+
+    private void runAutoDeleteSweep() {
+        new Thread(() -> {
+            DB storagePrefs = new DB(this, "P19");
+            int days = storagePrefs.d("P19I2");
+            if (days == 0) {
+                days = 3;
+            }
+            if (storagePrefs.c("P19I0") && days > 0) {
+                long cutoff = System.currentTimeMillis() - TimeUnit.DAYS.toMillis(days);
+                FileUtil.deleteOldMyScFolders(cutoff);
+                FileUtil.deleteOldCacheFiles(getApplicationContext().getCacheDir(), cutoff);
+            }
+        }).start();
     }
 }
