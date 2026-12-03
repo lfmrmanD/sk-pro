@@ -25,7 +25,7 @@ public class StorageActivity extends BaseAppCompatActivity {
 
     private ActivityStorageBinding binding;
     private final ExecutorService ioExecutor = Executors.newSingleThreadExecutor();
-    private final DB prefs;
+    private final DB prefs = new DB(this, "P19");
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -40,7 +40,6 @@ public class StorageActivity extends BaseAppCompatActivity {
         }
         binding.toolbar.setNavigationOnClickListener(v -> onBackPressed());
 
-        prefs = new DB(this, "P19");
         binding.autoDeleteSwitch.setChecked(prefs.c("P19I0"));
         binding.autoDeleteSwitch.setOnCheckedChangeListener((buttonView, isChecked) -> prefs.a("P19I0", isChecked));
         updateAutoDeleteValue();
@@ -70,13 +69,14 @@ public class StorageActivity extends BaseAppCompatActivity {
     private void showAutoDeleteAfterDialog() {
         int days = autoDeleteDays();
         int checked = days == 7 ? 1 : days == -1 ? 2 : 0;
+        CharSequence[] options = new CharSequence[]{
+                getString(R.string.storage_auto_delete_3_days),
+                getString(R.string.storage_auto_delete_7_days),
+                getString(R.string.storage_auto_delete_build_success)
+        };
         new MaterialAlertDialogBuilder(this)
                 .setTitle(R.string.storage_auto_delete_after)
-                .setSingleChoiceItems(new int[]{
-                        R.string.storage_auto_delete_3_days,
-                        R.string.storage_auto_delete_7_days,
-                        R.string.storage_auto_delete_build_success
-                }, checked, (dialog, which) -> {
+                .setSingleChoiceItems(options, checked, (dialog, which) -> {
                     prefs.a("P19I2", which == 2 ? -1 : which == 1 ? 7 : 3);
                     updateAutoDeleteValue();
                     dialog.dismiss();
