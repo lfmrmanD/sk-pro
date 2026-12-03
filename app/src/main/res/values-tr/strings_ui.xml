@@ -6,11 +6,16 @@
     <string name="android_manifest_injector_manifest_injection_invalid_value">%1$d numaralı öznitelikte geçersiz AndroidManifest öznitelik ekleme değeri</string>
     <string name="android_manifest_injector_manifest_injection_parse_failed">AndroidManifest öznitelik eklemeleri ayrıştırılamadı; Neden: %1$s</string>
     <string name="app_settings">Uygulama ayarları</string>
+    <string name="app_settings_auto_clean_after_build">Build sonrası otomatik temizle</string>
+    <string name="app_settings_auto_clean_after_build_desc">Boş yer açmak için her başarılı derlemeden sonra diğer projelerin geçici dosyalarını silin</string>
     <string name="app_settings_block_manager">Blok yöneticisi</string>
     <string name="app_settings_block_manager_desc">Mantık Düzenleyicide kullanmak için kendi bloklarınızı yönetin</string>
     <string name="app_settings_block_selector_menu_manager">Blok seçici menü yöneticisi</string>
     <string name="app_settings_block_selector_menu_manager_desc">Kendi blok seçici menülerinizi yönetin</string>
     <string name="app_settings_component_manager_desc">Kendi bileşenlerinizi yönetin</string>
+    <string name="app_settings_clean_temp_files_desc">Boş yer açmak için tüm projelerin derleyici geçici dosyalarını silin</string>
+    <string name="app_settings_cleaning_temp_files">Geçici dosyalar temizleniyor...</string>
+    <string name="app_settings_clean_temp_files_message">Tüm projelerin derleyici geçici dosyaları silinsin mi? Dosyalar bir sonraki derlemede yeniden oluşturulacak.</string>
     <string name="app_settings_delete_file_permanently_message">Bu dosyayı kalıcı olarak silmek istediğinizden emin misiniz? Bu işlem geri alınamaz.</string>
     <string name="app_settings_delete_file_title">Dosya silinsin mi?</string>
     <string name="app_settings_delete_folder_permanently_message">Bu klasörü kalıcı olarak silmek istediğinizden emin misiniz? Bu işlem geri alınamaz.</string>
@@ -31,6 +36,7 @@
     <string name="app_settings_signed_apk_exists_overwrite">/sketchware/signed_apk/ konumunda %1$s adlı bir APK zaten var. Üzerine yazılsın mı?</string>
     <string name="app_settings_signed_apk_saved_to">İmzalı APK başarıyla kaydedildi: /Dahili depolama/sketchware/signed_apk/%1$s</string>
     <string name="app_settings_signing_apk">APK imzalanıyor...</string>
+    <string name="app_settings_storage_settings_desc">Derleyici geçici dosyalarını yönetin</string>
     <string name="app_settings_system_settings_desc">Otomatik kaydetme ve titreşimler</string>
     <string name="arrays_editor_array_name_empty">Dizi adı boş</string>
     <string name="arrays_editor_array_type_not_selected">Dizi türü seçilmedi</string>

@@ -1,5 +1,7 @@
 package pro.sketchware.utility;
 
+import a.a.a.wq;
+
 import android.content.ActivityNotFoundException;
 import android.content.ContentResolver;
 import android.content.ContentUris;
@@ -358,6 +360,24 @@ public class FileUtil {
 
         if (!file.delete()) {
             Log.e("FileUtil", "Failed to delete directory: " + file.getAbsolutePath());
+        }
+    }
+
+    public static void cleanAllMyScFiles(String keepProjectId) {
+        File myscRoot = new File(wq.getAbsolutePathOf(wq.b));
+        File listDir = new File(wq.getAbsolutePathOf(wq.c));
+        File[] children = myscRoot.listFiles();
+        if (children == null) {
+            return;
+        }
+        for (File child : children) {
+            if (listDir.equals(child)) {
+                continue;
+            }
+            if (keepProjectId != null && child.getName().equals(keepProjectId)) {
+                continue;
+            }
+            deleteFile(child.getAbsolutePath());
         }
     }
 

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <Preference
+        app:iconSpaceReserved="false"
+        app:key="P19I1"
+        app:summary="@string/app_settings_clean_temp_files_desc"
+        app:title="@string/design_clean_temp_files" />
+
+    <SwitchPreferenceCompat
+        app:defaultValue="false"
+        app:iconSpaceReserved="false"
+        app:key="P19I0"
+        app:summary="@string/app_settings_auto_clean_after_build_desc"
+        app:title="@string/app_settings_auto_clean_after_build" />
+</PreferenceScreen>

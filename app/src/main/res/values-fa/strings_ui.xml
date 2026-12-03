@@ -6,11 +6,16 @@
     <string name="android_manifest_injector_manifest_injection_invalid_value">مقدار تزریق ویژگی AndroidManifest نامعتبر در ویژگی شماره #%1$d</string>
     <string name="android_manifest_injector_manifest_injection_parse_failed">تجزیه تزریق‌های ویژگی AndroidManifest ناموفق بود؛ دلیل: %1$s</string>
     <string name="app_settings">تنظیمات اپلیکیشن</string>
+    <string name="app_settings_auto_clean_after_build">پاک‌سازی خودکار پس از ساخت</string>
+    <string name="app_settings_auto_clean_after_build_desc">برای آزادسازی فضا، پس از هر ساخت موفق، فایل‌های موقت پروژه‌های دیگر را حذف کنید</string>
     <string name="app_settings_block_manager">مدیریت بلوک</string>
     <string name="app_settings_block_manager_desc">مدیریت بلوک‌های خود برای استفاده در ویرایشگر منطق</string>
     <string name="app_settings_block_selector_menu_manager">مدیریت منوی انتخابگر بلوک</string>
     <string name="app_settings_block_selector_menu_manager_desc">مدیریت منوهای انتخابگر بلوک خود</string>
     <string name="app_settings_component_manager_desc">مدیریت کامپوننت‌های خود</string>
+    <string name="app_settings_clean_temp_files_desc">برای آزادسازی فضا، فایل‌های موقت کامپایلر همه پروژه‌ها را حذف کنید</string>
+    <string name="app_settings_cleaning_temp_files">در حال پاک‌سازی فایل‌های موقت...</string>
+    <string name="app_settings_clean_temp_files_message">فایل‌های موقت کامپایلر همه پروژه‌ها حذف شوند؟ این فایل‌ها در ساخت بعدی دوباره ساخته می‌شوند.</string>
     <string name="app_settings_delete_file_permanently_message">آیا مطمئن هستید که می‌خواهید این فایل را برای همیشه حذف کنید؟ این عمل قابل بازگشت نیست.</string>
     <string name="app_settings_delete_file_title">حذف فایل؟</string>
     <string name="app_settings_delete_folder_permanently_message">آیا مطمئن هستید که می‌خواهید این پوشه را برای همیشه حذف کنید؟ این عمل قابل بازگشت نیست.</string>
@@ -31,6 +36,7 @@
     <string name="app_settings_signed_apk_exists_overwrite">یک APK با نام %1$s از قبل در /sketchware/signed_apk/ وجود دارد. بازنویسی شود؟</string>
     <string name="app_settings_signed_apk_saved_to">APK امضا‌شده با موفقیت در مسیر زیر ذخیره شد: /Internal storage/sketchware/signed_apk/%1$s</string>
     <string name="app_settings_signing_apk">در حال امضای APK...</string>
+    <string name="app_settings_storage_settings_desc">مدیریت فایل‌های موقت کامپایلر</string>
     <string name="app_settings_system_settings_desc">ذخیره خودکار و لرزش</string>
     <string name="arrays_editor_array_name_empty">ورودی نام آرایه خالی است</string>
     <string name="arrays_editor_array_type_not_selected">نوع آرایه انتخاب نشده است</string>

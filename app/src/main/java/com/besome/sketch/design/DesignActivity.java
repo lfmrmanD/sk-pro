@@ -1328,6 +1328,9 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
                 activity.runOnUiThread(() -> {
                     if (!activity.isFinishing() && !activity.isDestroyed()) activity.installBuiltApk(runTarget);
                 });
+                if (new DB(activity.getApplicationContext(), "P19").c("P19I0")) {
+                    new Thread(() -> FileUtil.cleanAllMyScFiles(sc_id)).start();
+                }
                 isBuildFinished = true;
             } catch (MissingFileException e) {
                 activity.runOnUiThread(() -> AnalyticsHelper.logExportProject(activity, "debug_apk", activity.sc_id, false));

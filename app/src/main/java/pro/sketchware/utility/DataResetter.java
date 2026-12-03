@@ -23,6 +23,7 @@ public class DataResetter {
         new DB(context, "P3").a();
         new DB(context, "P1").a();
         new DB(context, "P12").a();
+        new DB(context, "P19").a();
         new DB(context, "P99").a();
         new DB(context, "P25").a();
         new DB(context, "P26").a();
