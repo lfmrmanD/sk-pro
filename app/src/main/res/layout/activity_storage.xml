@@ -35,7 +35,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     app:cardElevation="0dp"
-                    app:shapeAppearance="?attr/shapeAppearanceComponentLarge"
+                    app:shapeAppearance="@style/ShapeAppearance.CodeShrinking.Single"
                     app:cardBackgroundColor="?attr/colorSurfaceContainer"
                     app:cardForegroundColor="@android:color/transparent">
 
@@ -142,7 +142,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     app:cardElevation="0dp"
-                    app:shapeAppearance="?attr/shapeAppearanceComponentLarge"
+                    app:shapeAppearance="@style/ShapeAppearance.CodeShrinking.Single"
                     app:cardBackgroundColor="?attr/colorSurfaceContainer"
                     app:cardForegroundColor="@android:color/transparent">
 
@@ -224,7 +224,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     app:cardElevation="0dp"
-                    app:shapeAppearance="?attr/shapeAppearanceComponentLarge"
+                    app:shapeAppearance="@style/ShapeAppearance.CodeShrinking.Single"
                     app:cardBackgroundColor="?attr/colorSurfaceContainer"
                     app:cardForegroundColor="@android:color/transparent">
 
@@ -281,7 +281,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     app:cardElevation="0dp"
-                    app:shapeAppearance="?attr/shapeAppearanceComponentLarge"
+                    app:shapeAppearance="@style/ShapeAppearance.CodeShrinking.Single"
                     app:cardBackgroundColor="?attr/colorSurfaceContainer"
                     app:cardForegroundColor="@android:color/transparent">
 
