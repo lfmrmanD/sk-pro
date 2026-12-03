@@ -25,7 +25,7 @@ public class StorageActivity extends BaseAppCompatActivity {
 
     private ActivityStorageBinding binding;
     private final ExecutorService ioExecutor = Executors.newSingleThreadExecutor();
-    private final DB prefs = new DB(this, "P19");
+    private DB prefs;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -40,6 +40,7 @@ public class StorageActivity extends BaseAppCompatActivity {
         }
         binding.toolbar.setNavigationOnClickListener(v -> onBackPressed());
 
+        prefs = new DB(this, "P19");
         binding.autoDeleteSwitch.setChecked(prefs.c("P19I0"));
         binding.autoDeleteSwitch.setOnCheckedChangeListener((buttonView, isChecked) -> prefs.a("P19I0", isChecked));
         updateAutoDeleteValue();
