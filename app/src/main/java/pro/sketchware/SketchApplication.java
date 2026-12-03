@@ -81,7 +81,7 @@ public class SketchApplication extends Application {
                 System.exit(1);
             }
         });
-        new Thread(() -> FileUtil.autoDeleteSweep(getApplicationContext())).start();
+        new Thread(() -> FileUtil.cleanOldStorageFiles(getApplicationContext())).start();
         super.onCreate();
         ThemeManager.applyTheme(this, ThemeManager.getCurrentTheme(this));
         LanguageManager.applyLanguage(this);

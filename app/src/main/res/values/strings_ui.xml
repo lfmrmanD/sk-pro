@@ -524,7 +524,7 @@
     <string name="show_more_block_collection_cant_open_corrupt_more_block">Can\'t open corrupt More Block</string>
     <string name="sound_playing_failed_to_play_sound">Failed to play Sound: %1$s</string>
     <string name="src_viewer_apply">Apply</string>
-    <string name="storage_app_cache">Sketchware Pro app cache</string>
+    <string name="storage_app_cache">App cache</string>
     <string name="storage_auto_delete">Auto delete</string>
     <string name="storage_auto_delete_3_days">3 days</string>
     <string name="storage_auto_delete_7_days">7 days</string>
@@ -533,14 +533,14 @@
     <string name="storage_auto_delete_desc">Delete Sketchware Pro temp files and cache automatically</string>
     <string name="storage_clean">Clean</string>
     <string name="storage_clean_done">Storage cleaned</string>
-    <string name="storage_clean_message">Delete Sketchware Pro temp files and app cache? The temp files are recreated on the next build.</string>
+    <string name="storage_clean_message">Delete Sketchware Pro build files and app cache? The files are recreated on the next build.</string>
     <string name="storage_cleaning">Cleaning storage...</string>
     <string name="storage_free">Free</string>
     <string name="storage_other_used">Other</string>
     <string name="storage_section_auto_delete">Auto delete</string>
     <string name="storage_section_cache">Cache</string>
     <string name="storage_sketchware_used">Sketchware Pro used</string>
-    <string name="storage_temp_files">Temp files</string>
+    <string name="storage_temp_files">Build files</string>
     <string name="styles_editor_create_new_attribute">Create new attribute</string>
     <string name="styles_editor_edit_attribute">Edit attribute</string>
     <string name="styles_editor_style_name_empty">Style name Input is Empty</string>

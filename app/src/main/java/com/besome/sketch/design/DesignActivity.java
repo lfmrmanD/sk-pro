@@ -58,7 +58,7 @@ import com.besome.sketch.editor.manage.image.ManageImageActivity;
 import com.besome.sketch.editor.manage.library.ManageLibraryActivity;
 import com.besome.sketch.editor.manage.sound.ManageSoundActivity;
 import com.besome.sketch.editor.manage.view.ManageViewActivity;
-import com.besome.sketch.help.StoragePrefs;
+import com.besome.sketch.help.StorageConstants;
 import com.besome.sketch.lib.base.BaseAppCompatActivity;
 import com.besome.sketch.lib.ui.CustomViewPager;
 import com.besome.sketch.tools.CompileLogActivity;
@@ -1329,9 +1329,9 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
                 activity.runOnUiThread(() -> {
                     if (!activity.isFinishing() && !activity.isDestroyed()) activity.installBuiltApk(runTarget);
                 });
-                DB storagePrefs = new DB(activity.getApplicationContext(), StoragePrefs.NAME);
-                if (storagePrefs.c(StoragePrefs.AUTO_DELETE_ENABLED)
-                        && storagePrefs.d(StoragePrefs.AUTO_DELETE_AFTER_DAYS) == StoragePrefs.BUILD_SUCCESS) {
+                DB storagePrefs = new DB(activity.getApplicationContext(), StorageConstants.NAME);
+                if (storagePrefs.c(StorageConstants.AUTO_DELETE_ENABLED)
+                        && storagePrefs.d(StorageConstants.AUTO_DELETE_AFTER_DAYS) == StorageConstants.BUILD_SUCCESS) {
                     new Thread(() -> FileUtil.cleanAllMyScFiles(sc_id)).start();
                 }
                 isBuildFinished = true;

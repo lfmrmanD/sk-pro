@@ -2,7 +2,7 @@ package pro.sketchware.utility;
 
 import a.a.a.DB;
 import a.a.a.wq;
-import com.besome.sketch.help.StoragePrefs;
+import com.besome.sketch.help.StorageConstants;
 
 import android.content.ActivityNotFoundException;
 import android.content.ContentResolver;
@@ -431,23 +431,27 @@ public class FileUtil {
         }
     }
 
-    public static void autoDeleteSweep(Context context) {
-        DB storagePrefs = new DB(context, StoragePrefs.NAME);
-        if (!storagePrefs.c(StoragePrefs.AUTO_DELETE_ENABLED)) {
+    /**
+     * Deletes Sketchware build files and app cache entries older than the auto delete period set in settings.
+     * Runs at most once per day; the last run time is stored in the storage preferences.
+     */
+    public static void cleanOldStorageFiles(Context context) {
+        DB storagePrefs = new DB(context, StorageConstants.NAME);
+        if (!storagePrefs.c(StorageConstants.AUTO_DELETE_ENABLED)) {
             return;
         }
-        int days = storagePrefs.d(StoragePrefs.AUTO_DELETE_AFTER_DAYS);
+        int days = storagePrefs.d(StorageConstants.AUTO_DELETE_AFTER_DAYS);
         if (days <= 0) {
             return;
         }
         long now = System.currentTimeMillis();
-        if (now - storagePrefs.e(StoragePrefs.LAST_SWEEP_TIME) < TimeUnit.DAYS.toMillis(1)) {
+        if (now - storagePrefs.e(StorageConstants.LAST_SWEEP_TIME) < TimeUnit.DAYS.toMillis(1)) {
             return;
         }
         long cutoff = now - TimeUnit.DAYS.toMillis(days);
         deleteOldMyScFolders(cutoff);
         deleteOldCacheFiles(context.getCacheDir(), cutoff);
-        storagePrefs.b.putLong(StoragePrefs.LAST_SWEEP_TIME, now).apply();
+        storagePrefs.b.putLong(StorageConstants.LAST_SWEEP_TIME, now).apply();
     }
 
     public static boolean isExistFile(String path) {
