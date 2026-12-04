@@ -70,24 +70,33 @@ public class StorageActivity extends BaseAppCompatActivity {
 
     private void updateAutoDeleteValue() {
         int days = autoDeleteDays();
-        binding.autoDeleteValue.setText(days == 7 ? R.string.storage_auto_delete_7_days
-                : days == StorageConstants.BUILD_SUCCESS ? R.string.storage_auto_delete_build_success
-                : R.string.storage_auto_delete_3_days);
+        if (days == StorageConstants.BUILD_SUCCESS) {
+            binding.autoDeleteValue.setText(R.string.storage_auto_delete_build_success);
+        } else {
+            binding.autoDeleteValue.setText(getString(R.plurals.storage_auto_delete_days, days));
+        }
     }
 
     private void showAutoDeleteAfterDialog() {
         int days = autoDeleteDays();
-        int checked = days == 7 ? 1 : days == StorageConstants.BUILD_SUCCESS ? 2 : 0;
-        CharSequence[] options = new CharSequence[]{
-                getString(R.string.storage_auto_delete_3_days),
-                getString(R.string.storage_auto_delete_7_days),
-                getString(R.string.storage_auto_delete_build_success)
-        };
+        int[] values = {1, 2, 3, 7, StorageConstants.BUILD_SUCCESS};
+        int checked = 0;
+        for (int i = 0; i < values.length; i++) {
+            if (values[i] == days) {
+                checked = i;
+                break;
+            }
+        }
+        CharSequence[] options = new CharSequence[values.length];
+        for (int i = 0; i < values.length; i++) {
+            options[i] = values[i] == StorageConstants.BUILD_SUCCESS
+                    ? getString(R.string.storage_auto_delete_build_success)
+                    : getString(R.plurals.storage_auto_delete_days, values[i]);
+        }
         new MaterialAlertDialogBuilder(this)
                 .setTitle(R.string.storage_auto_delete_after)
                 .setSingleChoiceItems(options, checked, (dialog, which) -> {
-                    int value = which == 2 ? StorageConstants.BUILD_SUCCESS : which == 1 ? 7 : StorageConstants.DEFAULT_DAYS;
-                    prefs.b.putInt(StorageConstants.AUTO_DELETE_AFTER_DAYS, value).apply();
+                    prefs.b.putInt(StorageConstants.AUTO_DELETE_AFTER_DAYS, values[which]).apply();
                     updateAutoDeleteValue();
                     dialog.dismiss();
                 })
@@ -110,7 +119,7 @@ public class StorageActivity extends BaseAppCompatActivity {
         progressDialog.show();
 
         ioExecutor.execute(() -> {
-            FileUtil.cleanAllMyScFiles(null);
+            FileUtil.cleanAllMyScFiles();
             File cacheDir = getCacheDir();
             File[] cacheFiles = cacheDir.listFiles();
             if (cacheFiles != null) {
@@ -119,6 +128,7 @@ public class StorageActivity extends BaseAppCompatActivity {
                 }
             }
             runOnUiThread(() -> {
+                if (isFinishing() || isDestroyed()) return;
                 progressDialog.dismiss();
                 SketchwareUtil.toast(Helper.getResString(R.string.storage_clean_done));
                 refreshSizes();

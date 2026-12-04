@@ -527,8 +527,10 @@
     <string name="src_viewer_apply">Apply</string>
     <string name="storage_app_cache">App cache</string>
     <string name="storage_auto_delete">Auto delete</string>
-    <string name="storage_auto_delete_3_days">3 days</string>
-    <string name="storage_auto_delete_7_days">7 days</string>
+    <plurals name="storage_auto_delete_days">
+        <item quantity="one">%d day</item>
+        <item quantity="other">%d days</item>
+    </plurals>
     <string name="storage_auto_delete_after">Auto delete after</string>
     <string name="storage_auto_delete_build_success">After build success</string>
     <string name="storage_auto_delete_desc">Delete Sketchware Pro temp build files and app cache automatically</string>

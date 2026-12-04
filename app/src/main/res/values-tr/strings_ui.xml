@@ -527,8 +527,9 @@
     <string name="src_viewer_apply">Uygula</string>
     <string name="storage_app_cache">Uygulama önbelleği</string>
     <string name="storage_auto_delete">Otomatik silme</string>
-    <string name="storage_auto_delete_3_days">3 gün</string>
-    <string name="storage_auto_delete_7_days">7 gün</string>
+    <plurals name="storage_auto_delete_days">
+        <item quantity="other">%d gün</item>
+    </plurals>
     <string name="storage_auto_delete_after">Otomatik silme zamanı</string>
     <string name="storage_auto_delete_build_success">Build başarılı olduktan sonra</string>
     <string name="storage_auto_delete_desc">Sketchware Pro geçici derleme dosyalarını ve uygulama önbelleğini otomatik olarak silin</string>

@@ -382,7 +382,7 @@ public class FileUtil {
         return size;
     }
 
-    public static void cleanAllMyScFiles(String keepProjectId) {
+    public static void cleanAllMyScFiles() {
         File myscRoot = new File(wq.getAbsolutePathOf(wq.b));
         File listDir = new File(wq.getAbsolutePathOf(wq.c));
         File[] children = myscRoot.listFiles();
@@ -393,10 +393,36 @@ public class FileUtil {
             if (listDir.equals(child)) {
                 continue;
             }
-            if (keepProjectId != null && child.getName().equals(keepProjectId)) {
-                continue;
-            }
             deleteFile(child.getAbsolutePath());
+        }
+    }
+
+    public static void cleanMyScKeepApk(String scId, String apkPath) {
+        File myscDir = new File(wq.getAbsolutePathOf(wq.d(scId)));
+        File[] children = myscDir.listFiles();
+        if (children == null) {
+            return;
+        }
+        for (File child : children) {
+            deleteChildKeepFile(child, apkPath);
+        }
+    }
+
+    private static void deleteChildKeepFile(File child, String keepPath) {
+        if (child.getAbsolutePath().equals(keepPath)) {
+            return;
+        }
+        if (child.isDirectory()) {
+            File[] subFiles = child.listFiles();
+            if (subFiles != null) {
+                for (File subFile : subFiles) {
+                    deleteChildKeepFile(subFile, keepPath);
+                }
+            }
+            return;
+        }
+        if (!child.delete()) {
+            Log.e("FileUtil", "Failed to delete file: " + child.getAbsolutePath());
         }
     }
 

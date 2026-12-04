@@ -527,8 +527,10 @@
     <string name="src_viewer_apply">اعمال</string>
     <string name="storage_app_cache">کش برنامه</string>
     <string name="storage_auto_delete">حذف خودکار</string>
-    <string name="storage_auto_delete_3_days">۳ روز</string>
-    <string name="storage_auto_delete_7_days">۷ روز</string>
+    <plurals name="storage_auto_delete_days">
+        <item quantity="one">۱ روز</item>
+        <item quantity="other">%d روز</item>
+    </plurals>
     <string name="storage_auto_delete_after">زمان حذف خودکار</string>
     <string name="storage_auto_delete_build_success">پس از موفقیت ساخت</string>
     <string name="storage_auto_delete_desc">حذف خودکار فایل‌های موقت ساخت و کش برنامه Sketchware Pro</string>
