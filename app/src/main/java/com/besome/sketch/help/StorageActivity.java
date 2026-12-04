@@ -51,6 +51,7 @@ public class StorageActivity extends BaseAppCompatActivity {
             binding.autoDeleteAfterRow.setVisibility(isChecked ? View.VISIBLE : View.GONE);
         });
         updateAutoDeleteValue();
+        binding.autoDeleteRow.setOnClickListener(v -> binding.autoDeleteSwitch.toggle());
         binding.autoDeleteAfterRow.setOnClickListener(v -> showAutoDeleteAfterDialog());
         binding.btnClean.setOnClickListener(v -> confirmClean());
         refreshSizes();
@@ -134,26 +135,32 @@ public class StorageActivity extends BaseAppCompatActivity {
 
             long tempSize = FileUtil.getMyScTempSize();
             long cacheSize = FileUtil.getFileSize(getCacheDir());
-            long appDataSize = cacheSize
-                    + FileUtil.getFileSize(getFilesDir())
-                    + FileUtil.getFileSize(new File(getFilesDir().getParentFile(), "databases"));
-            long sketchwareSize = FileUtil.getFileSize(new File(wq.q())) + appDataSize;
+            long sketchwareFolderSize = FileUtil.getFileSize(new File(wq.q()));
+            long appFilesSize = FileUtil.getFileSize(getFilesDir());
+            long appDatabasesSize = FileUtil.getFileSize(new File(getFilesDir().getParentFile(), "databases"));
+            long sketchwareSize = sketchwareFolderSize + appFilesSize + appDatabasesSize + cacheSize;
             long otherSize = Math.max(0, used - sketchwareSize);
 
             runOnUiThread(() -> {
                 if (isFinishing() || isDestroyed()) return;
-                renderSizes(total, sketchwareSize, free, otherSize, tempSize, cacheSize);
+                renderSizes(total, sketchwareSize, free, otherSize, tempSize, cacheSize,
+                        sketchwareFolderSize, appFilesSize, appDatabasesSize);
             });
         });
     }
 
-    private void renderSizes(long total, long sketchwareSize, long free, long otherSize, long tempSize, long cacheSize) {
+    private void renderSizes(long total, long sketchwareSize, long free, long otherSize, long tempSize, long cacheSize,
+                             long sketchwareFolderSize, long appFilesSize, long appDatabasesSize) {
         setSegmentWeight(binding.progressOther, otherSize, total);
         setSegmentWeight(binding.progressSketchware, sketchwareSize, total);
         setSegmentWeight(binding.progressFree, free, total);
         binding.otherSize.setText(FileUtil.formatFileSize(otherSize));
         binding.sketchwareSize.setText(FileUtil.formatFileSize(sketchwareSize));
         binding.freeSize.setText(FileUtil.formatFileSize(free));
+        binding.usedFolderSize.setText(FileUtil.formatFileSize(sketchwareFolderSize));
+        binding.usedFilesSize.setText(FileUtil.formatFileSize(appFilesSize));
+        binding.usedDatabasesSize.setText(FileUtil.formatFileSize(appDatabasesSize));
+        binding.usedCacheSize.setText(FileUtil.formatFileSize(cacheSize));
         binding.cacheSize.setText(FileUtil.formatFileSize(cacheSize));
         binding.tempSize.setText(FileUtil.formatFileSize(tempSize));
     }
