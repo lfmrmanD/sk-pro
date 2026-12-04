@@ -73,7 +73,7 @@ public class StorageActivity extends BaseAppCompatActivity {
         if (days == StorageConstants.BUILD_SUCCESS) {
             binding.autoDeleteValue.setText(R.string.storage_auto_delete_build_success);
         } else {
-            binding.autoDeleteValue.setText(getResources().getQuantityString(R.plurals.storage_auto_delete_days, days));
+            binding.autoDeleteValue.setText(getResources().getQuantityString(R.plurals.storage_auto_delete_days, days, days));
         }
     }
 
@@ -91,7 +91,7 @@ public class StorageActivity extends BaseAppCompatActivity {
         for (int i = 0; i < values.length; i++) {
             options[i] = values[i] == StorageConstants.BUILD_SUCCESS
                     ? getString(R.string.storage_auto_delete_build_success)
-                    : getResources().getQuantityString(R.plurals.storage_auto_delete_days, values[i]);
+                    : getResources().getQuantityString(R.plurals.storage_auto_delete_days, values[i], values[i]);
         }
         new MaterialAlertDialogBuilder(this)
                 .setTitle(R.string.storage_auto_delete_after)
