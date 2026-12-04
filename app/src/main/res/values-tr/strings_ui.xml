@@ -537,6 +537,7 @@
     <string name="storage_clean_done">Depolama temizlendi</string>
     <string name="storage_clean_message">Sketchware Pro geçici derleme dosyaları ve uygulama önbelleği silinsin mi? Bir sonraki derlemede yeniden oluşturulacak.</string>
     <string name="storage_cleaning">Depolama temizleniyor...</string>
+    <string name="storage_calculating">Hesaplanıyor…</string>
     <string name="storage_free">Boş</string>
     <string name="storage_other_used">Diğer</string>
     <string name="storage_section_auto_delete">Otomatik silme</string>

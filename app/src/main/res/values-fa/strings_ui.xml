@@ -528,7 +528,7 @@
     <string name="storage_app_cache">کش برنامه</string>
     <string name="storage_auto_delete">حذف خودکار</string>
     <plurals name="storage_auto_delete_days">
-        <item quantity="one">۱ روز</item>
+        <item quantity="one">%d روز</item>
         <item quantity="other">%d روز</item>
     </plurals>
     <string name="storage_auto_delete_after">زمان حذف خودکار</string>
@@ -538,6 +538,7 @@
     <string name="storage_clean_done">حافظه پاک شد</string>
     <string name="storage_clean_message">فایل‌های موقت ساخت Sketchware Pro و کش برنامه حذف شوند؟ آن‌ها در ساخت بعدی دوباره ساخته می‌شوند.</string>
     <string name="storage_cleaning">در حال پاک‌سازی حافظه...</string>
+    <string name="storage_calculating">در حال محاسبه…</string>
     <string name="storage_free">خالی</string>
     <string name="storage_other_used">سایر</string>
     <string name="storage_section_auto_delete">حذف خودکار</string>
