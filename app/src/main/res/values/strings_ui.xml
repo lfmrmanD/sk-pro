@@ -538,6 +538,7 @@
     <string name="storage_clean_done">Storage cleaned</string>
     <string name="storage_clean_message">Delete Sketchware Pro temp build files and app cache? They are recreated on the next build.</string>
     <string name="storage_cleaning">Cleaning storage...</string>
+    <string name="storage_calculating">Calculating…</string>
     <string name="storage_free">Free</string>
     <string name="storage_other_used">Other</string>
     <string name="storage_section_auto_delete">Auto delete</string>

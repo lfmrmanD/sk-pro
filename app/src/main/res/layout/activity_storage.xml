@@ -106,6 +106,7 @@
 
                             <TextView
                                 android:id="@+id/other_size"
+                                android:text="@string/storage_calculating"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:textAppearance="?attr/textAppearanceBodyLarge" />
@@ -134,6 +135,7 @@
 
                             <TextView
                                 android:id="@+id/sketchware_size"
+                                android:text="@string/storage_calculating"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:textAppearance="?attr/textAppearanceBodyLarge" />
@@ -162,6 +164,7 @@
 
                             <TextView
                                 android:id="@+id/free_size"
+                                android:text="@string/storage_calculating"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:textAppearance="?attr/textAppearanceBodyLarge" />
@@ -214,6 +217,7 @@
 
                             <TextView
                                 android:id="@+id/used_folder_size"
+                                android:text="@string/storage_calculating"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:textAppearance="?attr/textAppearanceBodyMedium"
@@ -236,6 +240,7 @@
 
                             <TextView
                                 android:id="@+id/used_files_size"
+                                android:text="@string/storage_calculating"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:textAppearance="?attr/textAppearanceBodyMedium"
@@ -258,6 +263,7 @@
 
                             <TextView
                                 android:id="@+id/used_databases_size"
+                                android:text="@string/storage_calculating"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:textAppearance="?attr/textAppearanceBodyMedium"
@@ -280,6 +286,7 @@
 
                             <TextView
                                 android:id="@+id/used_cache_size"
+                                android:text="@string/storage_calculating"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:textAppearance="?attr/textAppearanceBodyMedium"
@@ -333,6 +340,7 @@
 
                             <TextView
                                 android:id="@+id/cache_size"
+                                android:text="@string/storage_calculating"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:textAppearance="?attr/textAppearanceBodyMedium"
@@ -355,6 +363,7 @@
 
                             <TextView
                                 android:id="@+id/temp_size"
+                                android:text="@string/storage_calculating"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:textAppearance="?attr/textAppearanceBodyMedium"

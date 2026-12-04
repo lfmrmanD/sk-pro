@@ -137,6 +137,17 @@ public class StorageActivity extends BaseAppCompatActivity {
     }
 
     private void refreshSizes() {
+        String calculating = Helper.getResString(R.string.storage_calculating);
+        binding.otherSize.setText(calculating);
+        binding.sketchwareSize.setText(calculating);
+        binding.freeSize.setText(calculating);
+        binding.usedFolderSize.setText(calculating);
+        binding.usedFilesSize.setText(calculating);
+        binding.usedDatabasesSize.setText(calculating);
+        binding.usedCacheSize.setText(calculating);
+        binding.cacheSize.setText(calculating);
+        binding.tempSize.setText(calculating);
+
         ioExecutor.execute(() -> {
             StatFs statFs = new StatFs(Environment.getExternalStorageDirectory().getPath());
             long total = statFs.getTotalBytes();
