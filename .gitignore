@@ -1,3 +1,7 @@
+
+# backup 
+*.bak
+
 # Built application files
 *.apk
 *.ap_
