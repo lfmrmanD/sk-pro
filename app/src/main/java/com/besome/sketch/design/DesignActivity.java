@@ -79,7 +79,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 import a.a.a.DB;
-import a.a.a.GB;
+import a.a.a.DeviceUtils;
 import a.a.a.Ox;
 import a.a.a.ProjectBuilder;
 import a.a.a.ViewEditorFragment;
@@ -91,10 +91,10 @@ import a.a.a.eC;
 import a.a.a.jC;
 import a.a.a.kC;
 import a.a.a.lC;
-import a.a.a.mB;
+import a.a.a.UiUtils;
 import a.a.a.rs;
 import a.a.a.wq;
-import a.a.a.yB;
+import a.a.a.MapUtils;
 import a.a.a.yq;
 import a.a.a.zy;
 import dev.chrisbanes.insetter.Insetter;
@@ -227,7 +227,7 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
     private void saveVersionCodeInformationToProject() {
         HashMap<String, Object> projectMetadata = lC.b(sc_id);
         if (projectMetadata != null) {
-            projectMetadata.put("sketchware_ver", GB.d(getApplicationContext()));
+            projectMetadata.put("sketchware_ver", DeviceUtils.d(getApplicationContext()));
             lC.b(sc_id, projectMetadata);
         }
     }
@@ -336,7 +336,7 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
     private void showCompileErrorSnackbar() {
         Snackbar snackbar = Snackbar.make(coordinatorLayout, R.string.design_show_compile_log, Snackbar.LENGTH_INDEFINITE);
         snackbar.setAction(Helper.getResString(R.string.common_word_show), v -> {
-            if (!mB.a()) {
+            if (!UiUtils.a()) {
                 snackbar.dismiss();
                 Intent intent = new Intent(getApplicationContext(), CompileLogActivity.class);
                 intent.putExtra("sc_id", sc_id);
@@ -763,7 +763,7 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
         k();
 
         HashMap<String, Object> projectInfo = lC.b(sc_id);
-        getSupportActionBar().setTitle(yB.c(projectInfo, "my_ws_name"));
+        getSupportActionBar().setTitle(MapUtils.c(projectInfo, "my_ws_name"));
         q = new yq(getApplicationContext(), wq.d(sc_id), projectInfo);
 
         try {
@@ -785,7 +785,7 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
             return;
         }
 
-        long freeMegabytes = GB.c();
+        long freeMegabytes = DeviceUtils.c();
         if (freeMegabytes < 100L && freeMegabytes > 0L) {
             warnAboutInsufficientStorageSpace();
         }
@@ -830,7 +830,7 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
         dialog.setIcon(R.drawable.ic_mtrl_exit);
         dialog.setMessage(R.string.design_quit_message_confirm_save);
         dialog.setPositiveButton(R.string.design_quit_button_save_and_exit, (v, which) -> {
-            if (!mB.a()) {
+            if (!UiUtils.a()) {
                 v.dismiss();
                 try {
                     saveChangesAndCloseProject();
@@ -841,7 +841,7 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
             }
         });
         dialog.setNegativeButton(R.string.common_word_exit, (v, which) -> {
-            if (!mB.a()) {
+            if (!UiUtils.a()) {
                 v.dismiss();
                 try {
                     k();
@@ -876,7 +876,7 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
         dialog.setTitle(R.string.design_restore_data_title);
         dialog.setMessage(R.string.design_restore_data_message_confirm);
         dialog.setPositiveButton(R.string.common_word_restore, (v, which) -> {
-            if (!mB.a()) {
+            if (!UiUtils.a()) {
                 boolean g = jC.c(sc_id).g();
                 boolean g2 = jC.b(sc_id).g();
                 boolean q = jC.d(sc_id).q();
@@ -1211,6 +1211,7 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
         private void doInBackground() {
             DesignActivity activity = getActivity();
             if (activity == null) return;
+            FileUtil.buildInFlight = true;
 
             try {
                 var q = activity.q;
@@ -1221,9 +1222,9 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
                 q.c(activity.getApplicationContext());
                 q.a();
                 q.a(activity.getApplicationContext(), wq.e("600"));
-                if (yB.a(lC.b(sc_id), "custom_icon")) {
+                if (MapUtils.a(lC.b(sc_id), "custom_icon")) {
                     q.aa(wq.e() + File.separator + sc_id + File.separator + "mipmaps");
-                    if (yB.a(lC.b(sc_id), "isIconAdaptive", false)) {
+                    if (MapUtils.a(lC.b(sc_id), "isIconAdaptive", false)) {
                         q.createLauncherIconXml("""
                                 <?xml version="1.0" encoding="utf-8"?>
                                 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android" >
@@ -1332,7 +1333,8 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
                 DB storagePrefs = new DB(activity.getApplicationContext(), StorageConstants.NAME);
                 if (storagePrefs.c(StorageConstants.AUTO_DELETE_ENABLED)
                         && storagePrefs.d(StorageConstants.AUTO_DELETE_AFTER_DAYS) == StorageConstants.BUILD_SUCCESS) {
-                    new Thread(() -> FileUtil.cleanMyScKeepApk(sc_id, activity.q.finalToInstallApkPath)).start();
+                    FileUtil.cleanMyScKeepApk(sc_id, activity.q.finalToInstallApkPath);
+                    FileUtil.deleteAllCacheFiles(activity.getCacheDir());
                 }
                 isBuildFinished = true;
             } catch (MissingFileException e) {
@@ -1396,6 +1398,7 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
         }
 
         private void onPostExecute() {
+            FileUtil.buildInFlight = false;
             DesignActivity activity = getActivity();
             if (activity == null) return;
             fProgress.stop();

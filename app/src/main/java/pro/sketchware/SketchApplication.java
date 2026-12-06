@@ -81,10 +81,16 @@ public class SketchApplication extends Application {
                 System.exit(1);
             }
         });
-        new Thread(() -> FileUtil.cleanOldStorageFiles(getApplicationContext())).start();
         super.onCreate();
         ThemeManager.applyTheme(this, ThemeManager.getCurrentTheme(this));
         LanguageManager.applyLanguage(this);
         AnalyticsHelper.logDeviceAbi(this);
+        new Thread(() -> {
+            try {
+                FileUtil.cleanOldStorageFiles(getApplicationContext());
+            } catch (Throwable t) {
+                Log.e("FileUtil", "Startup storage sweep failed", t);
+            }
+        }).start();
     }
 }

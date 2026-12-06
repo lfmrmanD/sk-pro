@@ -61,6 +61,12 @@ import java.util.zip.ZipInputStream;
 
 @SuppressWarnings("unused")
 public class FileUtil {
+    /**
+     * Set while a project build is running. The storage sweep checks it before each
+     * deletion so a build in flight is never left with files it just generated.
+     */
+    public static volatile boolean buildInFlight;
+
     public static long getFileSize(File file) {
         if (file == null || !file.exists()) {
             return 0;
@@ -398,9 +404,10 @@ public class FileUtil {
     }
 
     public static void cleanMyScKeepApk(String scId, String apkPath) {
-        File myscDir = new File(wq.getAbsolutePathOf(wq.d(scId)));
+        File myscDir = new File(wq.d(scId));
         File[] children = myscDir.listFiles();
         if (children == null) {
+            Log.e("FileUtil", "mysc dir missing: " + myscDir.getAbsolutePath());
             return;
         }
         for (File child : children) {
@@ -408,22 +415,29 @@ public class FileUtil {
         }
     }
 
-    private static void deleteChildKeepFile(File child, String keepPath) {
+    private static boolean deleteChildKeepFile(File child, String keepPath) {
         if (child.getAbsolutePath().equals(keepPath)) {
-            return;
+            return true;
         }
         if (child.isDirectory()) {
+            boolean containsKept = false;
             File[] subFiles = child.listFiles();
             if (subFiles != null) {
                 for (File subFile : subFiles) {
-                    deleteChildKeepFile(subFile, keepPath);
+                    if (deleteChildKeepFile(subFile, keepPath)) {
+                        containsKept = true;
+                    }
                 }
             }
-            return;
+            if (!containsKept && !child.delete()) {
+                Log.e("FileUtil", "Failed to delete directory: " + child.getAbsolutePath());
+            }
+            return containsKept;
         }
         if (!child.delete()) {
             Log.e("FileUtil", "Failed to delete file: " + child.getAbsolutePath());
         }
+        return false;
     }
 
     public static void deleteOldMyScFolders(long cutoffMillis) {
@@ -437,6 +451,26 @@ public class FileUtil {
             if (listDir.equals(child) || child.lastModified() >= cutoffMillis) {
                 continue;
             }
+            if (buildInFlight || (child.isDirectory() && containsNewerFile(child, cutoffMillis))) {
+                continue;
+            }
+            deleteFile(child.getAbsolutePath());
+        }
+    }
+
+    /**
+     * Deletes every entry of the app cache, including the extracted aapt2 binary,
+     * which is re-extracted on the next build.
+     */
+    public static void deleteAllCacheFiles(File cacheDir) {
+        if (cacheDir == null) {
+            return;
+        }
+        File[] children = cacheDir.listFiles();
+        if (children == null) {
+            return;
+        }
+        for (File child : children) {
             deleteFile(child.getAbsolutePath());
         }
     }
@@ -449,12 +483,36 @@ public class FileUtil {
         if (children == null) {
             return;
         }
+        File aapt2 = new File(cacheDir, "aapt2");
         for (File child : children) {
+            if (aapt2.equals(child)) {
+                continue;
+            }
             if (child.lastModified() >= cutoffMillis) {
+                continue;
+            }
+            if (child.isDirectory() && containsNewerFile(child, cutoffMillis)) {
                 continue;
             }
             deleteFile(child.getAbsolutePath());
         }
+    }
+
+    private static boolean containsNewerFile(File dir, long cutoffMillis) {
+        File[] files = dir.listFiles();
+        if (files == null) {
+            return false;
+        }
+        for (File file : files) {
+            if (file.isDirectory()) {
+                if (containsNewerFile(file, cutoffMillis)) {
+                    return true;
+                }
+            } else if (file.lastModified() >= cutoffMillis) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /**
@@ -467,6 +525,9 @@ public class FileUtil {
             return;
         }
         int days = storagePrefs.d(StorageConstants.AUTO_DELETE_AFTER_DAYS);
+        if (days == 0) {
+            days = StorageConstants.DEFAULT_DAYS;
+        }
         if (days <= 0) {
             return;
         }
